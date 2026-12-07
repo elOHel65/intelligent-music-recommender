@@ -146,6 +146,13 @@ Another limitation was observed during the high-energy pop experiment. Although 
 This demonstrates that an average quality threshold can conceal individual weak recommendations.
 
 The system therefore distinguishes between overall quality assessment and individual recommendation scores.
+### What Surprised Me During Reliability Testing
+
+What surprised me most was that all 14 automated tests passed, yet some recommendations still received low match scores.
+
+For example, the high-energy pop experiment passed the overall quality assessment with an average score of 6.14 out of 10, even though two individual recommendations scored below 4 out of 10.
+
+This taught me that passing automated tests does not necessarily mean an AI system produces high-quality results in every situation. Reliable AI requires multiple evaluation methods, transparent limitations, and human judgment.
 
 ## 8. Responsible AI and Guardrails
 
@@ -164,7 +171,17 @@ The system incorporates several protections to improve reliability and transpare
 
 The system communicates its limitations rather than presenting every recommendation as a successful result.
 
-Recommendation scores represent weighted preference similarity. They should not be interpreted as statistically calibrated confidence values.
+Recommendation scores represent weighted preference similarity. They should not be interpreted as statistically calibrated 
+confidence values.
+### Potential Misuse and Prevention
+
+Although the system is designed for music recommendations, it could be misused by presenting its recommendation scores as scientifically validated confidence levels or using its limited dataset to make broad assumptions about an individual's musical preferences.
+
+To prevent this, the system provides transparent recommendation explanations, individual match scores, and warnings when quality requirements are not satisfied.
+
+The application also validates user inputs and limits the agent to three retrieval attempts to prevent uncontrolled execution.
+
+Users should understand that the system is an educational prototype rather than a commercial recommendation platform. Its recommendations should support human decision-making rather than replace personal judgment.
 
 ## 9. Human Oversight
 
