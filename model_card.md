@@ -200,7 +200,7 @@ The implementation was verified through automated tests and structured evaluatio
 
 ### AI Suggestion Rejected or Revised
 
-[Complete this section with a suggestion you personally rejected or revised during development. Explain what the original suggestion was, why you disagreed with or changed it, what you did instead, and how that decision affected your project.]
+During development, one suggestion I revised was the idea of expanding the project into a more complicated AI system with additional features like retrieval-augmented generation or natural-language processing. I decided not to go in that direction because I wanted the project to stay reproducible, understandable, and easy to test. Instead, I focused on building a rule-based agentic workflow with retrieval strategies, guardrails, and reliability testing. This decision made the final system more practical for the assignment and easier to explain clearly.
 
 ### Critical Evaluation of AI Assistance
 

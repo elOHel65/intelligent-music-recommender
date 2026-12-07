@@ -25,6 +25,9 @@ flowchart TD
     K --> Q["Agent Decision Logging"]
     Q --> R["Decision History"]
 
+    P --> U["Human Review of Recommendations"]
+    R --> U
+
     T["Automated Reliability Tests"] -.-> C
     T -.-> F
     T -.-> I
@@ -38,5 +41,5 @@ flowchart TD
     class A,B,DB input
     class C,F,G,H,I,J,N,Q,R,T process
     class D,K,M decision
-    class L,P output
+    class L,P,U output
     class E,O warning
