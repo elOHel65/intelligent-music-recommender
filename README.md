@@ -427,3 +427,11 @@ Computer Science — California State University, Dominguez Hills
 AI110 Final Project — Applied AI System
 
 December 2026
+
+## Portfolio Reflection — What This Project Says About Me as an AI Engineer
+
+This project demonstrates my ability to take an existing software application and transform it into a more advanced applied AI system. Throughout development, I gained experience with agentic workflows, modular Python development, system architecture, input validation, and reliability testing.
+
+As an aspiring AI and software engineer, I want to build systems that are not only functional but also reliable, understandable, and responsible. This project taught me the importance of testing AI behavior, understanding its limitations, and making thoughtful engineering decisions. I am eager to continue developing my technical skills, learn from experienced engineers, and contribute to meaningful real-world AI applications.
+
+**GitHub Repository:** https://github.com/elOHel65/intelligent-music-recommender
