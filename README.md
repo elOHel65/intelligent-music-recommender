@@ -1,46 +1,84 @@
-# Music Recommender Simulation — VibeFinder 1.0
+# Intelligent Music Recommendation System
 
-## Project Summary
+An explainable, adaptive music recommendation system that uses content-based filtering, agentic decision-making, intelligent retrieval, and reliability guardrails to generate personalized music recommendations.
 
-VibeFinder is a Python-based music recommendation system that uses content-based filtering to recommend songs based on a user's musical preferences.
+## Project Overview
 
-The system loads a catalog of 20 songs, calculates weighted similarity scores, ranks songs, and explains why each song was recommended.
+This project demonstrates how a traditional recommendation algorithm can be extended into an applied AI system capable of evaluating its own results, adapting its search strategy, and communicating its limitations to users.
 
-This project demonstrates how recommendation systems use data and mathematical rules to generate personalized suggestions.
+The system provides an interactive Streamlit web application and a command-line interface where users can specify their music preferences and receive ranked recommendations with understandable explanations.
 
----
+## Original Project: Module 3 – Music Recommender Simulation
 
-## How The System Works
+This project is an extension of my AI110 Module 3 Music Recommender Simulation. The original project used content-based filtering to recommend songs based on genre, mood, energy, and tempo.
 
-Real-world recommendation systems use collaborative filtering and content-based filtering. Collaborative filtering uses patterns in user behavior, while content-based filtering uses song characteristics.
+Although the original system could rank songs and explain its recommendations, it followed a fixed recommendation process. This final project introduces an adaptive agentic workflow that evaluates recommendation quality, changes retrieval strategies, and handles unexpected inputs responsibly.
 
-My recommender focuses on content-based filtering.
+## Key Features
 
-### Song Features
+- Interactive Streamlit web interface.
+- Personalized music recommendations.
+- Rule-based agentic decision-making.
+- Adaptive retrieval strategies.
+- Weighted content-based filtering.
+- Explainable recommendation scores.
+- Input validation and guardrails.
+- Automatic fallback behavior.
+- Agent decision logging.
+- Automated reliability testing.
+- Reproducible evaluation experiments.
 
-- ID
-- Title
-- Artist
-- Genre
-- Mood
-- Energy
-- Tempo (BPM)
-- Valence
-- Danceability
-- Acousticness
+## Technology Stack
 
-### User Preferences
+| Technology | Purpose |
+|---|---|
+| Python | Core application development |
+| Streamlit | Interactive web interface |
+| Pandas | Available data-processing dependency |
+| Pytest | Automated reliability testing |
+| CSV | Structured music dataset |
+| Mermaid | System architecture documentation |
+| Git and GitHub | Version control |
+| VS Code and WSL Ubuntu | Development environment |
 
-- Preferred genre
-- Preferred mood
-- Preferred energy
-- Preferred tempo
+## System Architecture
 
-The object-oriented UserProfile also supports acoustic preferences instead of tempo.
+![System Architecture](assets/architecture.png)
 
-### Scoring Rule (Algorithm Recipe)
+[View Mermaid Architecture Source](diagrams/architecture.mmd)
 
-| Feature | Maximum Points |
+The application follows a modular architecture in which user preferences are validated before being processed by the recommendation agent.
+
+The agent selects a retrieval strategy, retrieves candidate songs from the dataset, ranks them using the existing scoring algorithm, and evaluates whether the recommendations satisfy quantity and quality requirements.
+
+When the requirements are not satisfied, the agent automatically broadens its search. If all available strategies are exhausted, the system returns the best available recommendations with a warning.
+
+Users can inspect recommendation explanations and decision history. Automated tests and structured experiments provide additional verification of system behavior.
+
+## Agentic Workflow
+
+The system follows four main stages:
+
+1. **Plan:** Select an initial retrieval strategy.
+2. **Act:** Retrieve candidate songs and calculate recommendation scores.
+3. **Check:** Evaluate recommendation quantity and average match quality.
+4. **Adapt:** Broaden the search if the requirements are not satisfied.
+
+The agent supports three retrieval strategies:
+
+| Strategy | Description |
+|---|---|
+| Strict | Retrieves songs matching both preferred genre and mood. |
+| Relaxed | Retrieves songs matching either preferred genre or mood. |
+| Broad | Searches the complete dataset. |
+
+The agent begins with strict retrieval and progressively broadens its search when necessary. The workflow is limited to three attempts to prevent infinite refinement loops.
+
+## Recommendation Scoring
+
+The system uses a weighted content-based filtering algorithm.
+
+| Characteristic | Maximum Points |
 |---|---:|
 | Genre match | 3 |
 | Mood match | 3 |
@@ -48,337 +86,344 @@ The object-oriented UserProfile also supports acoustic preferences instead of te
 | Tempo similarity | 2 |
 | Total | 10 |
 
-Energy similarity:
+Songs are ranked according to their weighted similarity to the user's preferences.
 
-`2 * max(0, 1 - abs(song_energy - target_energy))`
+The default acceptance threshold is an average recommendation score of 6.0 out of 10. The Streamlit interface allows users to adjust this threshold.
 
-Tempo similarity:
+These scores represent preference similarity rather than statistically calibrated confidence or prediction accuracy.
 
-`2 * max(0, 1 - abs(song_tempo - target_tempo) / 100)`
+## Dataset
 
-Songs receive higher scores when their characteristics are closer to the user's preferences.
+The system uses a structured dataset containing 20 songs with the following attributes:
 
-### Ranking Rule
+- Song ID
+- Title
+- Artist
+- Genre
+- Mood
+- Energy
+- Tempo in BPM
+- Valence
+- Danceability
+- Acousticness
 
-The system scores every song, sorts the songs from highest to lowest score, and returns the top five recommendations with explanations.
+The dataset is intended for educational simulation. The current agent primarily uses genre, mood, energy, and tempo when calculating recommendation scores.
 
-### Data Flow
+## Project Structure
 
-User Preferences -> Load CSV -> Score Songs -> Rank Songs -> Top 5 Recommendations
+```text
+intelligent-music-recommender/
+├── assets/
+│   └── architecture.png
+├── diagrams/
+│   └── architecture.mmd
+├── data/
+│   └── songs.csv
+├── src/
+│   ├── main.py
+│   ├── recommender.py
+│   ├── agent.py
+│   ├── retrieval.py
+│   ├── guardrails.py
+│   └── evaluation.py
+├── tests/
+│   ├── test_agent.py
+│   └── test_recommender.py
+├── app.py
+├── README.md
+├── model_card.md
+├── requirements.txt
+├── reliability_test_results.txt
+└── final_evaluation_results.txt
+```
 
-### Potential Biases
+Additional files from the original Module 3 project are preserved in the repository.
 
-Genre and mood account for 60% of the original scoring algorithm. This may cause the system to overlook songs that match a user's energy and tempo preferences but belong to different genres.
+## Installation and Setup
 
----
+### 1. Clone the repository
 
-## Getting Started
+```bash
+git clone https://github.com/elOHel65/intelligent-music-recommender.git
+cd intelligent-music-recommender
+```
 
-### Setup
-
-Create a virtual environment:
+### 2. Create a virtual environment
 
 ```bash
 python3 -m venv .venv
+```
+
+### 3. Activate the virtual environment
+
+Linux, macOS, or WSL:
+
+```bash
 source .venv/bin/activate
 ```
 
-Install dependencies:
+Windows PowerShell:
 
-```bash
-pip install -r requirements.txt
+```powershell
+.venv\Scripts\Activate.ps1
 ```
 
-Run the application:
+### 4. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 5. Launch the web application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the application in a browser:
+
+http://localhost:8501
+
+No external AI API or API key is required.
+
+## Command-Line Interface
+
+The application can also be executed directly from the terminal:
 
 ```bash
 python -m src.main
 ```
 
-### Running Tests
+Users will be prompted to enter their preferred genre, mood, energy, tempo, and number of recommendations.
+
+## Sample Interactions
+
+The following examples are based on actual structured evaluation results.
+
+### Example 1: High-Energy Pop
+
+Input:
+
+```text
+Genre: pop
+Mood: happy
+Energy: 0.8
+Tempo: 120 BPM
+Requested recommendations: 5
+```
+
+Output excerpt:
+
+```text
+Final strategy: broad
+Attempts: 3
+Average score: 6.14
+Quality passed: True
+
+1. Sunrise City - 9.92/10
+2. Rooftop Lights - 6.84/10
+3. Gym Hero - 6.50/10
+4. Luna Bailando - 3.74/10
+5. Night Drive Loop - 3.70/10
+```
+
+The agent automatically broadened its search because strict and relaxed retrieval did not provide enough candidates.
+
+### Example 2: Chill Lofi
+
+Input:
+
+```text
+Genre: lofi
+Mood: chill
+Energy: 0.4
+Tempo: 80 BPM
+Requested recommendations: 2
+```
+
+Output excerpt:
+
+```text
+Final strategy: strict
+Attempts: 1
+Average score: 9.83
+Quality passed: True
+
+1. Midnight Coding - 9.92/10
+2. Library Rain - 9.74/10
+```
+
+The agent successfully satisfied the user's preferences without requiring additional retrieval attempts.
+
+### Example 3: Unsupported Preferences
+
+Input:
+
+```text
+Genre: unknown
+Mood: unknown
+Energy: 0.5
+Tempo: 100 BPM
+Requested recommendations: 5
+```
+
+Output excerpt:
+
+```text
+Final strategy: broad
+Attempts: 3
+Average score: 3.64
+Quality passed: False
+
+Warning: Best available recommendations returned,
+but not all quality requirements were satisfied.
+```
+
+The agent acknowledged that it could not fully satisfy the request instead of presenting weak recommendations as successful matches.
+
+### Example 4: Invalid User Input
+
+Input:
+
+```text
+Genre: pop
+Mood: happy
+Energy: 1.5
+Tempo: 120 BPM
+Requested recommendations: 5
+```
+
+Output:
+
+```text
+Guardrail activated: Energy must be between 0 and 1.
+```
+
+The guardrail prevented invalid preferences from reaching the recommendation engine.
+
+## Reliability and Evaluation
+
+The original project contained two automated tests. The final project expands this to 14 tests covering recommendation behavior, agentic refinement, guardrails, consistency, and fallback handling.
+
+Run the automated tests:
 
 ```bash
 python -m pytest -v
 ```
 
-Both starter tests passed during development.
-
----
-
-## Sample Recommendation Output
-
-The High-Energy Pop profile uses pop, happy, 0.8 energy, and 120 BPM as its preferences.
+Recorded result:
 
 ```text
-Sunrise City - Score: 9.92/10
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-Rooftop Lights - Score: 6.84/10
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-Gym Hero - Score: 6.50/10
-Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
-
-Luna Bailando - Score: 3.74/10
-Because: Matches your preferred energy, Matches your preferred tempo
-
-Night Drive Loop - Score: 3.70/10
-Because: Matches your preferred energy, Matches your preferred tempo
+14 passed in 0.05s
 ```
 
-Sunrise City ranked first because it closely matched all four user preferences.
+The system passed all 14 automated tests during the recorded development run.
 
----
+### Structured Evaluation Results
 
-## Experiments You Tried
+Run the evaluation module:
 
-### Experiment 1: Baseline User Profiles
-
-I tested four profiles: High-Energy Pop, Chill Lofi, Intense Rock, and Conflicting Preferences.
-
-```text
-Loaded songs: 20
-
-============================================================
-User Profile: High-Energy Pop
-Preferences: {'genre': 'pop', 'mood': 'happy', 'energy': 0.8, 'tempo_bpm': 120}
-============================================================
-
-1. Sunrise City
-Score: 9.92/10
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-2. Rooftop Lights
-Score: 6.84/10
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-3. Gym Hero
-Score: 6.50/10
-Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
-
-4. Luna Bailando
-Score: 3.74/10
-Because: Matches your preferred energy, Matches your preferred tempo
-
-5. Night Drive Loop
-Score: 3.70/10
-Because: Matches your preferred energy, Matches your preferred tempo
-
-============================================================
-User Profile: Chill Lofi
-Preferences: {'genre': 'lofi', 'mood': 'chill', 'energy': 0.4, 'tempo_bpm': 80}
-============================================================
-
-1. Midnight Coding
-Score: 9.92/10
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-2. Library Rain
-Score: 9.74/10
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-3. Focus Flow
-Score: 7.00/10
-Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
-
-4. Spacewalk Thoughts
-Score: 6.36/10
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-5. Coffee Shop Stories
-Score: 3.74/10
-Because: Matches your preferred energy, Matches your preferred tempo
-
-============================================================
-User Profile: Intense Rock
-Preferences: {'genre': 'rock', 'mood': 'intense', 'energy': 0.9, 'tempo_bpm': 150}
-============================================================
-
-1. Storm Runner
-Score: 9.94/10
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-2. Underground Pulse
-Score: 6.78/10
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-3. Gym Hero
-Score: 6.58/10
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
-
-4. Electric Horizon
-Score: 3.66/10
-Because: Matches your preferred energy, Matches your preferred tempo
-
-5. Luna Bailando
-Score: 3.46/10
-Because: Matches your preferred energy
-
-============================================================
-User Profile: Conflicting Preferences
-Preferences: {'genre': 'rnb', 'mood': 'sad', 'energy': 0.9, 'tempo_bpm': 140}
-============================================================
-
-1. Broken Promises
-Score: 7.36/10
-Because: Matches your preferred genre, Matches your preferred mood
-
-2. Golden Hour
-Score: 5.06/10
-Because: Matches your preferred genre
-
-3. Electric Horizon
-Score: 3.86/10
-Because: Matches your preferred energy, Matches your preferred tempo
-
-4. Gym Hero
-Score: 3.78/10
-Because: Matches your preferred energy, Matches your preferred tempo
-
-5. Underground Pulse
-Score: 3.78/10
-Because: Matches your preferred energy, Matches your preferred tempo
+```bash
+python -m src.evaluation
 ```
 
-### Experiment 2: Weight Shift
+| Scenario | Strategy | Attempts | Average Score | Outcome |
+|---|---|---:|---:|---|
+| High-Energy Pop | Broad | 3 | 6.14 | Quality passed |
+| Chill Lofi | Strict | 1 | 9.83 | Quality passed |
+| Intense Rock | Strict | 1 | 9.94 | Quality passed |
+| Conflicting Preferences | Broad | 3 | 4.77 | Safe fallback |
+| Unsupported Preferences | Broad | 3 | 3.64 | Safe fallback |
+| Invalid Energy | Blocked | 0 | N/A | Guardrail activated |
 
-I reduced the genre weight from 3.0 to 1.5 and increased the energy weight from 2.0 to 4.0. The mood and tempo weights remained unchanged.
+Three of the five valid recommendation requests satisfied the default quality threshold, producing a 60% quality acceptance rate across these selected scenarios.
 
-The maximum possible score temporarily increased from 10.0 to 10.5.
+All six scenarios demonstrated the intended system behavior, including appropriate warnings and input rejection.
 
-```text
-Loaded songs: 20
+These results measure behavior against the system's designed rules. They do not establish real-world listener satisfaction or general recommendation accuracy.
 
-============================================================
-User Profile: High-Energy Pop
-Preferences: {'genre': 'pop', 'mood': 'happy', 'energy': 0.8, 'tempo_bpm': 120}
-============================================================
+### Reproducible Execution Evidence
 
-1. Sunrise City
-Score: 10.38/10.5
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+- [Automated Test Results](reliability_test_results.txt)
+- [Structured Evaluation Results](final_evaluation_results.txt)
 
-2. Rooftop Lights
-Score: 8.76/10.5
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+## Guardrails and Responsible AI
 
-3. Gym Hero
-Score: 6.74/10.5
-Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+The application implements several reliability protections:
 
-4. Night Drive Loop
-Score: 5.60/10.5
-Because: Matches your preferred energy, Matches your preferred tempo
+- Required preference validation.
+- Energy range validation between 0 and 1.
+- Tempo range validation between 20 and 300 BPM.
+- Rejection of empty datasets.
+- Validation of recommendation quantity.
+- Rejection of non-finite numerical preferences.
+- Limited retrieval attempts.
+- Warnings for insufficient recommendation quality.
+- Transparent recommendation explanations.
+- Agent decision logging.
 
-5. Luna Bailando
-Score: 5.58/10.5
-Because: Matches your preferred energy, Matches your preferred tempo
+The system communicates when its recommendations do not satisfy the selected quality requirements.
 
-============================================================
-User Profile: Chill Lofi
-Preferences: {'genre': 'lofi', 'mood': 'chill', 'energy': 0.4, 'tempo_bpm': 80}
-============================================================
+## Design Decisions and Trade-offs
 
-1. Midnight Coding
-Score: 10.38/10.5
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+### Modular Architecture
 
-2. Library Rain
-Score: 10.14/10.5
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+The agent, retrieval component, guardrails, scoring engine, and evaluation module are separated to improve maintainability, readability, and testability.
 
-3. Spacewalk Thoughts
-Score: 8.12/10.5
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+### Rule-Based Agent
 
-4. Focus Flow
-Score: 7.50/10.5
-Because: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+A deterministic agentic workflow was selected instead of an external large language model. This reduces operational costs, eliminates API dependencies, and makes system decisions easier to reproduce and explain.
 
-5. Coffee Shop Stories
-Score: 5.68/10.5
-Because: Matches your preferred energy, Matches your preferred tempo
+However, the system cannot independently learn new music preferences or understand unrestricted natural-language requests.
 
-============================================================
-User Profile: Intense Rock
-Preferences: {'genre': 'rock', 'mood': 'intense', 'energy': 0.9, 'tempo_bpm': 150}
-============================================================
+### Adaptive Retrieval
 
-1. Storm Runner
-Score: 10.42/10.5
-Because: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+Strict retrieval prioritizes strong categorical matches. Broader retrieval increases recommendation availability but may introduce less relevant songs.
 
-2. Underground Pulse
-Score: 8.66/10.5
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+### Average Quality Threshold
 
-3. Gym Hero
-Score: 8.52/10.5
-Because: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+The average-score threshold provides a measurable acceptance criterion. However, a high average can conceal individual recommendations with weaker scores.
 
-4. Electric Horizon
-Score: 5.52/10.5
-Because: Matches your preferred energy, Matches your preferred tempo
+### Dataset Size
 
-5. Luna Bailando
-Score: 5.42/10.5
-Because: Matches your preferred energy
+A small dataset makes experiments easier to reproduce but limits recommendation diversity and real-world applicability.
 
-============================================================
-User Profile: Conflicting Preferences
-Preferences: {'genre': 'rnb', 'mood': 'sad', 'energy': 0.9, 'tempo_bpm': 140}
-============================================================
+## Known Limitations
 
-1. Broken Promises
-Score: 6.66/10.5
-Because: Matches your preferred genre, Matches your preferred mood
+- The dataset contains only 20 songs.
+- Music preferences are represented using a limited number of attributes.
+- The recommendation algorithm does not learn from user feedback.
+- The agent uses predefined rules rather than a trained neural network.
+- Recommendation scores do not represent statistical confidence.
+- Average quality scores may conceal individual weak recommendations.
+- Listener satisfaction has not been evaluated through a formal user study.
 
-2. Electric Horizon
-Score: 5.72/10.5
-Because: Matches your preferred energy, Matches your preferred tempo
+## Future Improvements
 
-3. Storm Runner
-Score: 5.72/10.5
-Because: Matches your preferred energy, Matches your preferred tempo
+Potential extensions include:
 
-4. Gym Hero
-Score: 5.72/10.5
-Because: Matches your preferred energy, Matches your preferred tempo
-
-5. Underground Pulse
-Score: 5.66/10.5
-Because: Matches your preferred energy, Matches your preferred tempo
-```
-
-### Experiment Findings
-
-The top-ranked song remained unchanged for all four profiles, but several lower-ranked recommendations changed.
-
-For Chill Lofi, Spacewalk Thoughts moved from fourth to third place. For Conflicting Preferences, Golden Hour dropped out of the top five and Storm Runner entered the recommendations.
-
-Increasing the energy weight made songs from different genres more competitive. However, the results were not necessarily more accurate because musical preferences are subjective.
-
-After the experiment, I restored the original scoring weights and verified that both starter tests passed.
-
----
-
-## Limitations and Risks
-
-- The dataset contains only 20 fictional songs.
-- The system does not analyze actual audio or lyrics.
-- Genre and mood may receive too much importance.
-- The recommender does not learn from listening history.
-- Some musical genres are underrepresented.
-- The system may create filter bubbles by favoring similar songs.
-
----
+- Integrating a larger real-world music dataset.
+- Incorporating user listening history.
+- Implementing collaborative filtering.
+- Adding natural-language preference interpretation.
+- Introducing individual recommendation quality thresholds.
+- Improving recommendation diversity.
+- Incorporating user feedback and adaptive learning.
 
 ## Reflection
 
-This project helped me understand how recommendation systems use song characteristics and user preferences to generate personalized results. I learned how weighted scoring and ranking algorithms can produce recommendations without training a machine learning model.
+This project illustrates how an existing recommendation algorithm can be extended into a more complete applied AI system through modular design, decision-making, validation, and structured evaluation.
 
-Using AI helped me generate data, implement functions, troubleshoot Python errors, and evaluate the scoring logic. Running tests and examining the terminal output helped me verify the generated code.
+The development process highlights the importance of evaluating system behavior rather than relying solely on successful outputs. A trustworthy recommendation system should explain its decisions, handle unexpected inputs, and acknowledge its limitations.
 
-The weight-shift experiment demonstrated that changing the importance of individual features can influence recommendations. In the future, I would expand the dataset, support more user preferences, and explore collaborative filtering.
+Additional responsible AI considerations and collaboration reflections are documented in the [Model Card](model_card.md).
 
-For additional evaluation details, limitations, and personal reflection, see the [Model Card](model_card.md).
+## Author
+
+**Elliot Gutierrez**
+
+Computer Science — California State University, Dominguez Hills
+
+AI110 Final Project — Applied AI System
+
+December 2026
