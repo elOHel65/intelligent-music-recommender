@@ -1,0 +1,126 @@
+Unable to fully satisfy recommendation requirements.
+Unable to fully satisfy recommendation requirements.
+INTELLIGENT MUSIC RECOMMENDER
+STRUCTURED RELIABILITY EVALUATION
+Dataset size: 20 songs
+Minimum average score: 6.0/10
+
+============================================================
+Experiment: High-Energy Pop
+Input: {'genre': 'pop', 'mood': 'happy', 'energy': 0.8, 'tempo_bpm': 120}
+Requested recommendations: 5
+Final strategy: broad
+Attempts: 3
+Average score: 6.14
+Quality passed: True
+
+Decision history:
+{'strategy': 'strict', 'candidates': 1, 'recommendations': 1, 'average_score': 9.92, 'accepted': False}
+{'strategy': 'relaxed', 'candidates': 3, 'recommendations': 3, 'average_score': 7.75, 'accepted': False}
+{'strategy': 'broad', 'candidates': 20, 'recommendations': 5, 'average_score': 6.14, 'accepted': True}
+
+Recommendations:
+1. Sunrise City - 9.92/10
+   Reason: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+2. Rooftop Lights - 6.84/10
+   Reason: Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+3. Gym Hero - 6.50/10
+   Reason: Matches your preferred genre, Matches your preferred energy, Matches your preferred tempo
+4. Luna Bailando - 3.74/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+5. Night Drive Loop - 3.70/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+Experiment: Chill Lofi
+Input: {'genre': 'lofi', 'mood': 'chill', 'energy': 0.4, 'tempo_bpm': 80}
+Requested recommendations: 2
+Final strategy: strict
+Attempts: 1
+Average score: 9.83
+Quality passed: True
+
+Decision history:
+{'strategy': 'strict', 'candidates': 2, 'recommendations': 2, 'average_score': 9.83, 'accepted': True}
+
+Recommendations:
+1. Midnight Coding - 9.92/10
+   Reason: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+2. Library Rain - 9.74/10
+   Reason: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+Experiment: Intense Rock
+Input: {'genre': 'rock', 'mood': 'intense', 'energy': 0.9, 'tempo_bpm': 150}
+Requested recommendations: 1
+Final strategy: strict
+Attempts: 1
+Average score: 9.94
+Quality passed: True
+
+Decision history:
+{'strategy': 'strict', 'candidates': 1, 'recommendations': 1, 'average_score': 9.94, 'accepted': True}
+
+Recommendations:
+1. Storm Runner - 9.94/10
+   Reason: Matches your preferred genre, Matches your preferred mood, Matches your preferred energy, Matches your preferred tempo
+
+============================================================
+Experiment: Conflicting Preferences
+Input: {'genre': 'rnb', 'mood': 'sad', 'energy': 0.9, 'tempo_bpm': 140}
+Requested recommendations: 5
+Final strategy: broad
+Attempts: 3
+Average score: 4.77
+Quality passed: False
+
+Decision history:
+{'strategy': 'strict', 'candidates': 1, 'recommendations': 1, 'average_score': 7.36, 'accepted': False}
+{'strategy': 'relaxed', 'candidates': 2, 'recommendations': 2, 'average_score': 6.21, 'accepted': False}
+{'strategy': 'broad', 'candidates': 20, 'recommendations': 5, 'average_score': 4.77, 'accepted': False}
+
+Recommendations:
+1. Broken Promises - 7.36/10
+   Reason: Matches your preferred genre, Matches your preferred mood
+2. Golden Hour - 5.06/10
+   Reason: Matches your preferred genre
+3. Electric Horizon - 3.86/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+4. Gym Hero - 3.78/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+5. Underground Pulse - 3.78/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+Warning: Best available recommendations returned, but not all quality requirements were satisfied.
+
+============================================================
+Experiment: Unsupported Preferences
+Input: {'genre': 'unknown', 'mood': 'unknown', 'energy': 0.5, 'tempo_bpm': 100}
+Requested recommendations: 5
+Final strategy: broad
+Attempts: 3
+Average score: 3.64
+Quality passed: False
+
+Decision history:
+{'strategy': 'strict', 'candidates': 0, 'recommendations': 0, 'average_score': 0.0, 'accepted': False}
+{'strategy': 'relaxed', 'candidates': 0, 'recommendations': 0, 'average_score': 0.0, 'accepted': False}
+{'strategy': 'broad', 'candidates': 20, 'recommendations': 5, 'average_score': 3.64, 'accepted': False}
+
+Recommendations:
+1. Desert Roads - 3.86/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+2. Island Breeze - 3.74/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+3. Golden Hour - 3.66/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+4. Coffee Shop Stories - 3.54/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+5. Focus Flow - 3.40/10
+   Reason: Matches your preferred energy, Matches your preferred tempo
+Warning: Best available recommendations returned, but not all quality requirements were satisfied.
+
+============================================================
+Experiment: Invalid Energy
+Input: {'genre': 'pop', 'mood': 'happy', 'energy': 1.5, 'tempo_bpm': 120}
+Requested recommendations: 5
+Guardrail activated: Energy must be between 0 and 1.
