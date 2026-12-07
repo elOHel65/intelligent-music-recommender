@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /home/ellio/intelligent-music-recommender/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ellio/intelligent-music-recommender
+plugins: anyio-4.16.0
+collecting ... collected 14 items
+
+tests/test_agent.py::test_agent_returns_requested_quantity PASSED        [  7%]
+tests/test_agent.py::test_agent_adapts_retrieval_strategy PASSED         [ 14%]
+tests/test_agent.py::test_agent_accepts_strict_match PASSED              [ 21%]
+tests/test_agent.py::test_invalid_energy_rejected PASSED                 [ 28%]
+tests/test_agent.py::test_invalid_tempo_rejected PASSED                  [ 35%]
+tests/test_agent.py::test_empty_dataset_rejected PASSED                  [ 42%]
+tests/test_agent.py::test_missing_preference_rejected PASSED             [ 50%]
+tests/test_agent.py::test_invalid_recommendation_count PASSED            [ 57%]
+tests/test_agent.py::test_agent_consistency PASSED                       [ 64%]
+tests/test_agent.py::test_agent_safe_fallback PASSED                     [ 71%]
+tests/test_agent.py::test_unsupported_preferences PASSED                 [ 78%]
+tests/test_agent.py::test_recommendation_scores_are_valid PASSED         [ 85%]
+tests/test_recommender.py::test_recommend_returns_songs_sorted_by_score PASSED [ 92%]
+tests/test_recommender.py::test_explain_recommendation_returns_non_empty_string PASSED [100%]
+
+============================== 14 passed in 0.04s ==============================
