@@ -1,56 +1,87 @@
-from src.recommender import load_songs, recommend_songs
+import logging
+from pathlib import Path
+
+from src.recommender import load_songs
+from src.agent import MusicRecommendationAgent
 
 
 def main() -> None:
-    """Evaluate music recommendations using different user profiles."""
+    """Run the intelligent music recommendation system."""
 
-    songs = load_songs("data/songs.csv")
-    print(f"Loaded songs: {len(songs)}")
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(levelname)s: %(message)s"
+    )
 
-    profiles = {
-        "High-Energy Pop": {
-            "genre": "pop",
-            "mood": "happy",
-            "energy": 0.8,
-            "tempo_bpm": 120
-        },
-        "Chill Lofi": {
-            "genre": "lofi",
-            "mood": "chill",
-            "energy": 0.4,
-            "tempo_bpm": 80
-        },
-        "Intense Rock": {
-            "genre": "rock",
-            "mood": "intense",
-            "energy": 0.9,
-            "tempo_bpm": 150
-        },
-        "Conflicting Preferences": {
-            "genre": "rnb",
-            "mood": "sad",
-            "energy": 0.9,
-            "tempo_bpm": 140
-        }
-    }
+    print("=" * 60)
+    print("INTELLIGENT MUSIC RECOMMENDATION SYSTEM")
+    print("=" * 60)
 
-    for profile_name, user_prefs in profiles.items():
-
-        print("\n" + "=" * 60)
-        print(f"User Profile: {profile_name}")
-        print(f"Preferences: {user_prefs}")
-        print("=" * 60)
-
-        recommendations = recommend_songs(
-            user_prefs, songs, k=5
+    try:
+        dataset_path = (
+            Path(__file__).resolve().parent.parent
+            / "data" / "songs.csv"
         )
 
+        songs = load_songs(str(dataset_path))
+        agent = MusicRecommendationAgent(songs)
+
+        print(f"\nLoaded {len(songs)} songs.")
+
+        genres = sorted({song["genre"] for song in songs})
+        moods = sorted({song["mood"] for song in songs})
+
+        print("Available genres:", ", ".join(genres))
+        print("Available moods:", ", ".join(moods))
+
+        preferences = {
+            "genre": input("\nPreferred genre: "),
+            "mood": input("Preferred mood: "),
+            "energy": input("Target energy (0-1): "),
+            "tempo_bpm": input("Target tempo (BPM): ")
+        }
+
+        k = int(input("Number of recommendations: "))
+
+        result = agent.run(preferences, k=k)
+
+        print("\n" + "=" * 60)
+        print("AGENT DECISION SUMMARY")
+        print("=" * 60)
+
+        for decision in result["decision_log"]:
+            print(
+                f"{decision['strategy'].upper()}: "
+                f"{decision['candidates']} candidates, "
+                f"average score {decision['average_score']}"
+            )
+
+        print("\nFinal strategy:", result["strategy"])
+        print("Average score:", result["average_score"])
+        print("Quality passed:", result["quality_passed"])
+
+        print("\n" + "=" * 60)
+        print("PERSONALIZED RECOMMENDATIONS")
+        print("=" * 60)
+
         for rank, (song, score, explanation) in enumerate(
-            recommendations, start=1
+            result["recommendations"], start=1
         ):
-            print(f"\n{rank}. {song['title']}")
+            print(f"\n{rank}. {song['title']} - {song['artist']}")
+            print(f"Genre: {song['genre']}")
+            print(f"Mood: {song['mood']}")
             print(f"Score: {score:.2f}/10")
             print(f"Because: {explanation}")
+
+        if result["warning"]:
+            print("\nWarning:", result["warning"])
+
+    except (ValueError, OSError, KeyError) as error:
+        logging.error("Application error: %s", error)
+        print(f"\nUnable to complete request: {error}")
+
+    except (KeyboardInterrupt, EOFError):
+        print("\nApplication closed safely.")
 
 
 if __name__ == "__main__":
