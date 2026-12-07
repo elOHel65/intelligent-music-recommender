@@ -1,123 +1,244 @@
-# 🎧 Model Card: Music Recommender Simulation
+# Model Card — Intelligent Music Recommendation System
 
-## 1. Model Name
+## 1. System Information
 
-**VibeFinder 1.0**
+| Category | Description |
+|---|---|
+| Project | Intelligent Music Recommendation System |
+| Developer | Elliot Gutierrez |
+| Course | AI110 — Applied AI Final Project |
+| Original Project | Module 3 — Music Recommender Simulation |
+| AI Approach | Rule-based agentic workflow |
+| Recommendation Method | Content-based filtering |
+| Dataset Size | 20 songs |
+| Programming Language | Python |
+| User Interface | Streamlit and CLI |
+| Version | 1.0 |
+| Date | December 2026 |
 
----
+## 2. System Purpose
 
-## 2. Intended Use
+The purpose of this system is to provide personalized and explainable music recommendations based on individual listening preferences.
 
-VibeFinder is a content-based music recommendation system designed to recommend songs based on a user's musical preferences. It considers the user's preferred genre, mood, energy, and tempo. This system is intended for classroom exploration and demonstrates how recommendation algorithms use data to make personalized suggestions.
-### Non-Intended Use
+The system extends my original Module 3 project by introducing an agent capable of retrieving information, evaluating recommendation quality, and automatically adjusting its retrieval strategy.
 
-This system is not intended for commercial music streaming platforms or production environments. It uses a small fictional dataset and manually defined scoring rules rather than real listening history or a trained machine learning model. Its recommendations should not be treated as guaranteed predictions of what a user will enjoy.
+Rather than simply returning recommendations, the system evaluates whether its results satisfy defined requirements and communicates when it cannot meet those expectations.
 
----
+## 3. Intended Use
 
-## 3. How the Model Works
+The system is intended for:
 
-The system loads songs from a CSV file and compares each song against the user's preferences. Each song receives a weighted score based on the following rules:
+- Educational demonstrations of applied AI.
+- Personalized music recommendation simulations.
+- Exploring content-based filtering.
+- Demonstrating agentic workflows.
+- Studying explainable and responsible AI.
+- Evaluating software reliability.
 
-- Genre match: 3 points.
-- Mood match: 3 points.
-- Energy similarity: up to 2 points.
-- Tempo similarity: up to 2 points.
+The system is not intended to replace commercial music recommendation platforms. Its dataset and recommendation capabilities are limited to an educational environment.
 
-The maximum possible score is 10 points for a complete command-line profile. Songs are ranked from highest to lowest score, and the five highest-scoring songs are recommended. Each recommendation includes an explanation of why the song was selected.
+## 4. AI Decision-Making Process
 
-The object-oriented implementation also supports acoustic preferences instead of tempo.
+The recommendation agent follows a structured plan, act, check, and adapt workflow.
 
----
+1. Validate the user's preferences.
+2. Begin with strict song retrieval.
+3. Rank retrieved songs using weighted content-based filtering.
+4. Evaluate the quantity and average quality of recommendations.
+5. Broaden the retrieval strategy if requirements are not satisfied.
+6. Return recommendations with explanations.
+7. Provide a warning if the requested requirements cannot be met.
 
-## 4. Data
+The agent is limited to three retrieval attempts to prevent uncontrolled execution.
 
-The original dataset contained 10 fictional songs. I expanded the dataset by adding 10 AI-generated fictional songs, bringing the total to 20.
+The system is deterministic and does not use a trained neural network or external large language model during execution.
 
-The dataset includes genres such as pop, lofi, rock, jazz, ambient, R&B, hip-hop, EDM, country, classical, reggae, techno, Latin, and folk.
+## 5. Dataset and Potential Biases
 
-Each song contains information about its title, artist, genre, mood, energy, tempo, valence, danceability, and acousticness.
+The dataset contains 20 songs represented through structured musical attributes, including genre, mood, energy, tempo, valence, danceability, and acousticness.
 
-Although the dataset represents several musical styles, it remains small and does not capture the full diversity of real-world music.
+Several potential biases exist within this dataset and recommendation approach.
 
----
+### Representation Bias
 
-## 5. Strengths
+Some genres and moods are represented more frequently than others. Consequently, users who prefer underrepresented genres may receive fewer relevant recommendations.
 
-The recommender performs well when users provide consistent musical preferences. For example, the Chill Lofi profile received relaxing songs with lower energy and slower tempos, while the Intense Rock profile received faster and more energetic songs.
+### Scoring Bias
 
-The system also provides explanations for its recommendations, making it easier for users to understand why certain songs ranked higher than others.
+Genre and mood receive three points each, while energy and tempo receive two points each.
 
-Another strength is that the system can recommend songs from different genres when their other musical characteristics match the user's preferences.
+These weights reflect design decisions rather than preferences learned from actual listening behavior. Users who prioritize tempo or energy more heavily may disagree with the resulting recommendations.
 
----
+### Cultural and Subjective Bias
 
-## 6. Limitations and Bias
+Musical moods and genres can be interpreted differently across individuals and cultures. Categorizing a song as happy, sad, or intense does not guarantee that every listener will perceive it that way.
 
-The system may over-prioritize genre and mood because together they account for 60% of the original scoring algorithm. During the conflicting preferences test, Broken Promises ranked first despite having much lower energy and a slower tempo than the user's preferences. This demonstrates that categorical matches can outweigh significant numerical differences. The small dataset and preference-based scoring may also create filter bubbles by repeatedly recommending similar music. Additionally, the system does not learn from listening history, likes, or skips.
+### Popularity and Diversity Limitations
 
----
+The current system does not evaluate popularity, cultural representation, artist diversity, or long-term listening satisfaction.
 
-## 7. Evaluation
+These limitations prevent the system from being considered a comprehensive real-world recommendation platform.
 
-I evaluated the recommender using four different user profiles:
+## 6. Evaluation and Reliability
 
-| Profile | Genre | Mood | Energy | Tempo | Top Recommendation | Score |
-|---|---|---|---|---|---|---|
-| High-Energy Pop | Pop | Happy | 0.8 | 120 | Sunrise City | 9.92 |
-| Chill Lofi | Lofi | Chill | 0.4 | 80 | Midnight Coding | 9.92 |
-| Intense Rock | Rock | Intense | 0.9 | 150 | Storm Runner | 9.94 |
-| Conflicting Preferences | R&B | Sad | 0.9 | 140 | Broken Promises | 7.36 |
+### Automated Testing
 
-### Profile Comparisons
+The original Module 3 project contained two automated tests. The final project expands this to 14 automated tests.
 
-**High-Energy Pop vs. Chill Lofi:** The pop profile recommended happier and more energetic songs, while the lofi profile recommended slower and more relaxing music.
+The tests evaluate:
 
-**High-Energy Pop vs. Intense Rock:** Both profiles preferred energetic music, but their different genres and moods caused different songs to rank first. Gym Hero appeared in both recommendation lists because of its high energy.
+- Recommendation ranking.
+- Explanation generation.
+- Automatic retrieval refinement.
+- Recommendation quantity.
+- Invalid energy values.
+- Invalid tempo values.
+- Missing preferences.
+- Empty datasets.
+- Invalid recommendation counts.
+- Recommendation consistency.
+- Safe fallback behavior.
+- Unsupported preferences.
+- Valid recommendation scores.
 
-**High-Energy Pop vs. Conflicting Preferences:** The pop profile produced a strong overall match, while the conflicting profile prioritized R&B and sad music despite differences in energy and tempo.
+Recorded results:
 
-**Chill Lofi vs. Intense Rock:** These profiles produced very different recommendations because their preferred energy levels, tempos, genres, and moods were different.
+- Total tests: 14
+- Passed: 14
+- Failed: 0
+- Test pass rate: 100%
 
-**Chill Lofi vs. Conflicting Preferences:** Both profiles included slower songs among their recommendations, but for different reasons. Chill Lofi specifically requested lower energy, while the conflicting profile received a slower song because of its matching genre and mood.
+The complete results are available in `reliability_test_results.txt`.
 
-**Intense Rock vs. Conflicting Preferences:** Both profiles requested high energy and fast tempos. However, their genre and mood preferences caused different songs to rank first.
+### Structured Evaluation
 
-### Weight-Shift Experiment
+| Scenario | Average Score | Result |
+|---|---:|---|
+| High-Energy Pop | 6.14/10 | Quality passed |
+| Chill Lofi | 9.83/10 | Quality passed |
+| Intense Rock | 9.94/10 | Quality passed |
+| Conflicting Preferences | 4.77/10 | Safe fallback |
+| Unsupported Preferences | 3.64/10 | Safe fallback |
+| Invalid Energy | N/A | Input rejected |
 
-I reduced the genre weight from 3.0 to 1.5 and increased the energy weight from 2.0 to 4.0. The maximum possible score temporarily increased from 10.0 to 10.5.
+Three of five valid recommendation requests satisfied the default quality threshold, resulting in a 60% quality acceptance rate across the selected scenarios.
 
-The highest-ranked song remained unchanged for all four profiles. However, several lower-ranked recommendations changed.
+The other two requests produced warnings instead of incorrectly claiming that their quality requirements had been satisfied.
 
-For the Chill Lofi profile, Spacewalk Thoughts moved from fourth to third place. For the conflicting preferences profile, Golden Hour dropped out of the top five and Storm Runner entered the recommendations.
+The invalid energy request was successfully rejected.
 
-This experiment demonstrated that feature weights directly influence recommendation rankings. Increasing the importance of energy allowed songs from other genres to become more competitive. However, the results were not necessarily more accurate because musical preferences are subjective.
+These results demonstrate system behavior under controlled conditions, not general recommendation accuracy or actual listener satisfaction.
 
-After completing the experiment, I restored the original weights and verified that both starter tests passed.
+The complete experiment results are available in `final_evaluation_results.txt`.
 
----
+## 7. Observed Failures and Lessons Learned
 
-## 8. Future Work
+The system encountered difficulties when users requested combinations of preferences that were poorly represented in the dataset.
 
-Future improvements could include:
+For example, the conflicting R&B preference scenario achieved an average recommendation score of only 4.77 out of 10.
 
-- Expanding the dataset with more songs and artists.
-- Supporting multiple favorite genres and moods.
-- Allowing users to customize feature weights.
-- Incorporating valence, danceability, and acousticness into the command-line scoring algorithm.
-- Learning from listening history, likes, and skips.
-- Improving recommendation diversity to reduce filter bubbles.
-- Collecting real user feedback to evaluate recommendation accuracy.
+Unsupported genre and mood preferences produced an average score of 3.64 out of 10.
 
----
+These experiments demonstrated that adaptive retrieval cannot compensate completely for insufficient dataset coverage.
 
+Another limitation was observed during the high-energy pop experiment. Although the average recommendation score exceeded the acceptance threshold, two individual recommendations scored below 4 out of 10.
 
-## 9. Personal Reflection
+This demonstrates that an average quality threshold can conceal individual weak recommendations.
 
-My biggest learning moment during this project was understanding how a recommendation system can turn musical preferences into numerical scores. Before this project, I did not realize how much the importance of individual features could influence the final recommendations.
+The system therefore distinguishes between overall quality assessment and individual recommendation scores.
 
-Using AI helped me understand recommendation systems, expand my dataset, implement Python functions, and troubleshoot errors. However, I still needed to double-check the generated code by running tests and examining the actual output. For example, I encountered an import error and indentation errors that needed to be corrected before the program could run successfully.
+## 8. Responsible AI and Guardrails
 
-What surprised me most was that a simple weighted scoring algorithm could produce recommendations that felt personalized without training a machine learning model. During my weight-shift experiment, I discovered that increasing the importance of energy changed the rankings and allowed songs from different genres to become more competitive.
+The system incorporates several protections to improve reliability and transparency:
 
-If I continued developing this project, I would expand the music catalog, create a more interactive user interface, and incorporate listening history, likes, and skips. I would also explore combining content-based filtering with collaborative filtering to create a more personalized recommendation system.
+- Validation of required user preferences.
+- Normalization of text inputs.
+- Rejection of invalid energy and tempo values.
+- Rejection of non-finite numerical preferences.
+- Empty dataset protection.
+- Validation of recommendation quantity.
+- A maximum of three retrieval attempts.
+- Warnings when quality requirements are not met.
+- Explanations for recommended songs.
+- Logging of agent decisions.
+
+The system communicates its limitations rather than presenting every recommendation as a successful result.
+
+Recommendation scores represent weighted preference similarity. They should not be interpreted as statistically calibrated confidence values.
+
+## 9. Human Oversight
+
+Users remain responsible for determining whether the recommendations satisfy their personal preferences.
+
+The Streamlit interface provides individual match scores, recommendation explanations, quality warnings, and agent decision history to support human review.
+
+Automated testing verifies expected software behavior, while structured experiments expose weaknesses under challenging conditions.
+
+A formal human evaluation study has not been conducted. Future evaluations should collect feedback from multiple listeners to determine whether the recommendations are genuinely useful.
+
+## 10. Privacy Considerations
+
+The recommendation system runs locally and does not require an external AI API or user account.
+
+The application processes manually entered music preferences and does not require access to personal listening histories, financial information, or other sensitive personal data.
+
+The current implementation does not include a persistent user-profile database.
+
+## 11. AI Collaboration Reflection
+
+During development, I collaborated with ChatGPT to help understand assignment requirements, plan the architecture, implement modular Python components, troubleshoot development steps, and design reliability tests.
+
+The development process involved executing commands locally, testing the implementation, reviewing terminal outputs, and maintaining meaningful Git commits throughout the project.
+
+### AI Suggestion Accepted
+
+One suggestion I accepted was introducing an adaptive retrieval workflow with strict, relaxed, and broad search strategies.
+
+This approach transformed the original fixed recommendation process into an agentic workflow that could evaluate its results and automatically adjust its behavior.
+
+The implementation was verified through automated tests and structured evaluation experiments.
+
+### AI Suggestion Rejected or Revised
+
+[Complete this section with a suggestion you personally rejected or revised during development. Explain what the original suggestion was, why you disagreed with or changed it, what you did instead, and how that decision affected your project.]
+
+### Critical Evaluation of AI Assistance
+
+AI-generated suggestions and code should not automatically be assumed to be correct. Testing is necessary to verify that the implementation behaves as intended.
+
+The evaluation experiments demonstrated that passing automated tests does not guarantee that every recommendation will be relevant.
+
+This reinforced the importance of distinguishing between functional software, measurable reliability, and actual user satisfaction.
+
+## 12. System Limitations
+
+- The dataset is limited to 20 songs.
+- Genre and mood classifications are subjective.
+- Recommendation weights are manually assigned.
+- The system does not learn from listening behavior.
+- The system cannot interpret unrestricted natural-language requests.
+- The agent uses predefined decision rules.
+- Average quality scores may conceal weak individual recommendations.
+- Formal user satisfaction testing has not been performed.
+- Performance on a larger real-world dataset has not been established.
+
+## 13. Future Improvements
+
+Potential improvements include:
+
+- Expanding the dataset with real-world music information.
+- Incorporating individual song-quality thresholds.
+- Collecting listener feedback.
+- Supporting collaborative filtering.
+- Improving recommendation diversity.
+- Introducing natural-language preference interpretation.
+- Evaluating scoring weights using actual user preferences.
+- Conducting formal human evaluation studies.
+
+## 14. Conclusion
+
+This project demonstrates how an existing recommendation algorithm can be extended into an applied AI system through modular architecture, agentic decision-making, responsible design, and structured evaluation.
+
+A trustworthy AI system should not only provide useful results but also explain its decisions, recognize its limitations, and handle unexpected situations responsibly.
+
+The final system provides a foundation for developing more advanced, reliable, and explainable recommendation technologies.
