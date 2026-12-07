@@ -1,0 +1,42 @@
+flowchart TD
+    A["User Preferences"] --> B["Streamlit UI / CLI"]
+    B --> C["Input Guardrails"]
+    C --> D{"Valid Input?"}
+    D -->|No| E["Display Error Message"]
+    D -->|Yes| F["Music Recommendation Agent"]
+
+    F --> G["Select Retrieval Strategy"]
+    G --> H["Retrieve Song Candidates"]
+    DB[("Song Dataset - CSV")] --> H
+
+    H --> I["Content-Based Scoring Engine"]
+    I --> J["Rank Songs and Generate Explanations"]
+    J --> K{"Quantity and Quality Requirements Met?"}
+
+    K -->|Yes| L["Return Recommendations"]
+    K -->|No| M{"More Strategies Available?"}
+    M -->|Yes| N["Broaden Retrieval Strategy"]
+    N --> G
+    M -->|No| O["Return Best Available Results with Warning"]
+
+    L --> P["Display Personalized Results"]
+    O --> P
+
+    K --> Q["Agent Decision Logging"]
+    Q --> R["Decision History"]
+
+    T["Automated Reliability Tests"] -.-> C
+    T -.-> F
+    T -.-> I
+
+    classDef input fill:#dbeafe,stroke:#2563eb,color:#172554
+    classDef process fill:#e0e7ff,stroke:#6366f1,color:#312e81
+    classDef decision fill:#fef3c7,stroke:#d97706,color:#78350f
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+    classDef warning fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+
+    class A,B,DB input
+    class C,F,G,H,I,J,N,Q,R,T process
+    class D,K,M decision
+    class L,P output
+    class E,O warning
